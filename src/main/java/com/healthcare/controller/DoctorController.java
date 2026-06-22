@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -73,7 +74,7 @@ public class DoctorController {
             @RequestParam(required = false) String specialization,
             @RequestParam(required = false) Integer minExperience,
             @RequestParam(required = false) Boolean active,
-            @PageableDefault(size = 20) Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(
                 doctorService.search(name, specialization, minExperience, active, pageable)));
     }
@@ -85,7 +86,7 @@ public class DoctorController {
             @RequestParam(required = false) String specialization,
             @RequestParam(required = false) Integer minExperience,
             @RequestParam(required = false) Boolean active,
-            @PageableDefault(size = 20) Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(
                 doctorService.search(name, specialization, minExperience, active, pageable)));
     }
@@ -123,7 +124,7 @@ public class DoctorController {
     @GetMapping("/{id}/appointments")
     @Operation(summary = "List a doctor's appointments (owner or admin)")
     public ResponseEntity<ApiResponse<PageResponse<AppointmentResponse>>> appointments(
-            @PathVariable Long id, @PageableDefault(size = 20) Pageable pageable) {
+            @PathVariable Long id, @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(appointmentService.getForDoctor(id, pageable)));
     }
 

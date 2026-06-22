@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -57,7 +58,7 @@ public class PatientController {
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "List patients (admin only, paginated)")
     public ResponseEntity<ApiResponse<PageResponse<PatientResponse>>> list(
-            @PageableDefault(size = 20) Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(patientService.list(pageable)));
     }
 
@@ -85,21 +86,21 @@ public class PatientController {
     @GetMapping("/{id}/appointments")
     @Operation(summary = "List a patient's appointments (owner or admin)")
     public ResponseEntity<ApiResponse<PageResponse<AppointmentResponse>>> appointments(
-            @PathVariable Long id, @PageableDefault(size = 20) Pageable pageable) {
+            @PathVariable Long id, @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(appointmentService.getForPatient(id, pageable)));
     }
 
     @GetMapping("/{id}/upcoming")
     @Operation(summary = "List a patient's upcoming appointments (owner or admin)")
     public ResponseEntity<ApiResponse<PageResponse<AppointmentResponse>>> upcoming(
-            @PathVariable Long id, @PageableDefault(size = 20) Pageable pageable) {
+            @PathVariable Long id, @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(appointmentService.getUpcomingForPatient(id, pageable)));
     }
 
     @GetMapping("/{id}/history")
     @Operation(summary = "List a patient's medical records (owner or admin)")
     public ResponseEntity<ApiResponse<PageResponse<MedicalRecordResponse>>> history(
-            @PathVariable Long id, @PageableDefault(size = 20) Pageable pageable) {
+            @PathVariable Long id, @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(medicalRecordService.getForPatient(id, pageable)));
     }
 }

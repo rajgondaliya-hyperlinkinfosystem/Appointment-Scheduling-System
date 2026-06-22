@@ -6,7 +6,9 @@ import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -63,6 +65,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex,
                                                            HttpServletRequest request) {
         return build(HttpStatus.FORBIDDEN, "Access is denied", null, request);
+    }
+
+    @ExceptionHandler({PropertyReferenceException.class, InvalidDataAccessApiUsageException.class})
+    public ResponseEntity<ErrorResponse> handleInvalidSortOrFilter(Exception ex, HttpServletRequest request) {
+        String message = ex instanceof PropertyReferenceException pre
+                ? "Invalid sort/filter property: '" + pre.getPropertyName() + "'. Use field names like 'appointmentDate,desc'."
+                : "Invalid query parameter";
+        return build(HttpStatus.BAD_REQUEST, message, null, request);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

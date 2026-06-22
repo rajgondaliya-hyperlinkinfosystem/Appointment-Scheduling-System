@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -44,14 +45,14 @@ public class MedicalRecordController {
     @GetMapping("/patient/{id}")
     @Operation(summary = "List a patient's medical records (owner or admin)")
     public ResponseEntity<ApiResponse<PageResponse<MedicalRecordResponse>>> forPatient(
-            @PathVariable Long id, @PageableDefault(size = 20) Pageable pageable) {
+            @PathVariable Long id, @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(medicalRecordService.getForPatient(id, pageable)));
     }
 
     @GetMapping("/doctor/{id}")
     @Operation(summary = "List medical records authored by a doctor (owner or admin)")
     public ResponseEntity<ApiResponse<PageResponse<MedicalRecordResponse>>> forDoctor(
-            @PathVariable Long id, @PageableDefault(size = 20) Pageable pageable) {
+            @PathVariable Long id, @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.of(medicalRecordService.getForDoctor(id, pageable)));
     }
 
